@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en" data-theme="amethyst">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{if(localStorage.getItem("prism.mode")==="light"){document.documentElement.setAttribute("data-mode","light");document.documentElement.style.colorScheme="light"}}catch(e){}})();</script>
+<title>PRISM — INDEX</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 5 29 27H3Z' fill='none' stroke='%238b72c9' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@200;300&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --accent:#8b72c9;
+  --accent-rgb:139,114,201;
+  --hot:#ece5fb;
+  --hot-rgb:236,229,251;
+  --soft-rgb:203,188,238;
+  --bone:#d6d2e0;
+  --bone-rgb:214,210,224;
+  --ash:#6b6578;
+  --void:#060509;
+  --body-top:#14101f;
+  --body-mid:#0b0916;
+  --px:30vw;                 /* 프리즘 중심 x (모트 JS가 vw로 읽으므로 vw 유지) */
+  --py:50vh;                 /* 프리즘 중심 y (vh 유지) */
+  --prismh:min(400px,46vh,30vw);  /* 프리즘 높이 — 세로·가로 어느 쪽이 좁아도 화면 안에 맞음 */
+  --edge:-28.65deg;          /* 우측 변 기울기 (수직 기준) */
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,'Pretendard Variable',Pretendard,monospace;
+  --serif:'Spectral','Times New Roman',Georgia,serif;
+  --sans:'Pretendard Variable',Pretendard,'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --vig-rgb:0,0,0;
+  --g-red:#ff5964;
+  --g-blue:#4f9dff;
+  --g-white:#f0edf7;
+  --g-black:#0d0b12;
+}
+html[data-theme=halide]{
+  --accent:#b6944c;--accent-rgb:182,148,76;
+  --hot:#f7efd8;--hot-rgb:247,239,216;
+  --soft-rgb:226,205,160;
+  --bone:#d9d2c2;--bone-rgb:217,210,194;
+  --ash:#6f675a;
+  --void:#060504;--body-top:#14100a;--body-mid:#0a0806;
+}
+html[data-theme=verdant]{
+  --accent:#66a67d;--accent-rgb:102,166,125;
+  --hot:#e6f6ec;--hot-rgb:230,246,236;
+  --soft-rgb:183,220,194;
+  --bone:#d1dbd3;--bone-rgb:209,219,211;
+  --ash:#64716a;
+  --void:#050807;--body-top:#0e1a13;--body-mid:#081009;
+}
+html[data-theme=ember]{
+  --accent:#c77d4a;--accent-rgb:199,125,74;
+  --hot:#fbe9d9;--hot-rgb:251,233,217;
+  --soft-rgb:236,195,160;
+  --bone:#ddd2c8;--bone-rgb:221,210,200;
+  --ash:#75685c;
+  --void:#070504;--body-top:#180f08;--body-mid:#0c0805;
+}
+html[data-theme=crimson]{
+  --accent:#b25550;--accent-rgb:178,85,80;
+  --hot:#f9e3de;--hot-rgb:249,227,222;
+  --soft-rgb:226,172,164;
+  --bone:#dcd0cd;--bone-rgb:220,208,205;
+  --ash:#71615e;
+  --void:#070404;--body-top:#190b0a;--body-mid:#0d0706;
+}
+html[data-theme=glacier]{
+  --accent:#5f9bb4;--accent-rgb:95,155,180;
+  --hot:#e2f2f8;--hot-rgb:226,242,248;
+  --soft-rgb:178,214,226;
+  --bone:#ccd7dc;--bone-rgb:204,215,220;
+  --ash:#5f6d73;
+  --void:#040709;--body-top:#0c161d;--body-mid:#070d12;
+}
+/* ============ 라이트 모드 — 배경(화이트) 테마 ============ */
+/* data-theme(포인트컬러 — 관리자 설정)와 독립적으로 동작하는 개인 설정.
+   프로필 채널(보라 삼각형)의 버튼으로 전환하며 localStorage prism.mode 에 저장된다. */
+html[data-mode=light]{
+  --vig-rgb:250,249,253;
+  --fw:400;--fw-serif:300;
+  --hot:#2f2452;--hot-rgb:47,36,82;
+  --soft-rgb:111,86,178;
+  --bone:#423c55;--bone-rgb:66,60,85;
+  --ash:#655e77;
+  --void:#f6f4fb;--body-top:#ffffff;--body-mid:#ece7f8;
+}
+html[data-mode=light][data-theme=halide]{
+  --hot:#574414;--hot-rgb:87,68,20;
+  --soft-rgb:146,115,54;
+  --bone:#4a4335;--bone-rgb:74,67,53;
+  --ash:#6f6754;
+  --void:#faf8f2;--body-top:#ffffff;--body-mid:#f1ead9;
+}
+html[data-mode=light][data-theme=verdant]{
+  --hot:#1d3d2a;--hot-rgb:29,61,42;
+  --soft-rgb:66,124,88;
+  --bone:#39473e;--bone-rgb:57,71,62;
+  --ash:#5c6b61;
+  --void:#f3f8f4;--body-top:#ffffff;--body-mid:#e4f0e8;
+}
+html[data-mode=light][data-theme=ember]{
+  --hot:#5c3517;--hot-rgb:92,53,23;
+  --soft-rgb:158,95,50;
+  --bone:#4c4238;--bone-rgb:76,66,56;
+  --ash:#746656;
+  --void:#faf6f2;--body-top:#ffffff;--body-mid:#f4e7da;
+}
+html[data-mode=light][data-theme=crimson]{
+  --hot:#58201c;--hot-rgb:88,32,28;
+  --soft-rgb:150,64,58;
+  --bone:#4c3c3a;--bone-rgb:76,60,58;
+  --ash:#75615e;
+  --void:#faf4f3;--body-top:#ffffff;--body-mid:#f4e2df;
+}
+html[data-mode=light][data-theme=glacier]{
+  --hot:#16394a;--hot-rgb:22,57,74;
+  --soft-rgb:54,113,136;
+  --bone:#37454b;--bone-rgb:55,69,75;
+  --ash:#596a71;
+  --void:#f2f7f9;--body-top:#ffffff;--body-mid:#e1eef4;
+}
+html[data-mode=light] ::selection{color:#14101f}
+html[data-mode=light] .grain{opacity:.045;filter:invert(1)}
+html[data-mode=light] .pg-bloom{opacity:.4}
+html[data-mode=light] .ptri{stroke:rgba(50,45,66,.55);stroke-width:1.5}
+html[data-mode=light] :where(.pg-edge){stroke-width:1.7}
+html[data-mode=light] :where(.cta){border-color:rgba(var(--accent-rgb),.75)}
+html[data-mode=light] .gb.g3 i{box-shadow:0 0 0 1px rgba(107,101,120,.55)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--void)}
+body{
+  background:var(--void);
+  color:var(--bone);
+  font-family:var(--mono);
+  transition:background-color .8s ease,color .8s ease;
+  min-height:100vh;min-height:100dvh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  -webkit-font-smoothing:antialiased;
+}
+button,.ptri{touch-action:manipulation}
+::selection{background:rgba(var(--accent-rgb),.25);color:#fff}
+
+/* ============ SCENE ============ */
+.scene{
+  position:relative;z-index:20;will-change:transform;
+  min-height:100vh;min-height:100dvh;
+}
+
+/* ============ BEAM (위 → 프리즘) ============ */
+.beam{
+  position:absolute;left:var(--px);top:0;
+  height:calc(var(--py) - var(--prismh)*0.45);
+  width:160px;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+.beam-glow{
+  position:absolute;top:0;left:0;right:0;
+  height:calc(100% + 30px);
+  background:linear-gradient(to right,transparent,rgba(var(--accent-rgb),.10) 46%,rgba(var(--soft-rgb),.14) 50%,rgba(var(--accent-rgb),.10) 54%,transparent);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 calc(100% - 60px),transparent);
+          mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 calc(100% - 60px),transparent);
+  animation:bloomIn 1.6s ease .25s both, breathe 7s ease-in-out 2s infinite alternate;
+}
+.beam-core{
+  position:absolute;left:50%;top:0;bottom:0;width:1px;
+  transform:translateX(-50%);
+  background:linear-gradient(to bottom,transparent,rgba(var(--hot-rgb),.55) 22%,rgba(var(--hot-rgb),.92));
+  box-shadow:0 0 10px rgba(var(--accent-rgb),.55),0 0 34px rgba(var(--accent-rgb),.22);
+  transform-origin:top center;
+  animation:ignite 1.25s cubic-bezier(.16,1,.3,1) .15s both;
+}
+body.flick .beam-core{animation:flicker .38s steps(2) 1}
+
+/* ============ PRISM ============ */
+.prism{
+  position:absolute;left:var(--px);top:var(--py);
+  transform:translate(-50%,-50%);
+  width:calc(var(--prismh)*130/120);height:var(--prismh);
+  pointer-events:none;
+}
+.prism-glyph{
+  width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 0 10px rgba(var(--hot-rgb),.22)) drop-shadow(0 0 30px rgba(var(--accent-rgb),.34));
+  animation:soft 1.3s ease .7s both;
+}
+.pg-edge{stroke:var(--hot)}
+.pg-bloom{stroke:var(--hot);opacity:.65;animation:edgebr 7s ease-in-out 2s infinite alternate}
+.pg-flare{opacity:.5;animation:edgebr 7s ease-in-out 1.6s infinite alternate}
+#pgBody stop:nth-of-type(1){stop-color:var(--body-top)}
+#pgBody stop:nth-of-type(2){stop-color:var(--body-mid)}
+#pgBody stop:nth-of-type(3){stop-color:var(--void)}
+#pgFlare stop{stop-color:var(--hot)}
+.prism-halo{
+  position:absolute;left:50%;top:52%;
+  width:calc(var(--prismh)*2.6);height:calc(var(--prismh)*2.1);
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(var(--soft-rgb),.16),rgba(var(--accent-rgb),.07) 46%,transparent 72%);
+  animation:bloomIn 1.7s ease .7s both, breathe 7s ease-in-out 2s infinite alternate;
+}
+
+/* ============ 분광 (프리즘 → 스펙트럼) ============ */
+.rays{
+  position:absolute;
+  left:calc(var(--px) + var(--prismh)*0.36);
+  top:var(--py);
+  width:calc(var(--prismh)*0.62);
+  height:calc(var(--prismh)*1.16);
+  transform:translate(-50%,-50%) rotate(var(--edge));
+  pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(255,59,78,.16),rgba(255,138,46,.14),rgba(255,213,46,.12),
+    rgba(61,255,143,.12),rgba(46,155,255,.12),rgba(160,107,255,.15));
+  /* 모든 방향으로 서서히 잦아드는 마스크 — 메뉴 근처에서 빛이 뚝 끊기지 않는다 */
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent),
+    linear-gradient(to right,transparent,#000 40%,#000 66%,transparent);
+  -webkit-mask-composite:source-in;
+          mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent),
+    linear-gradient(to right,transparent,#000 40%,#000 66%,transparent);
+          mask-composite:intersect;
+  filter:blur(12px);
+  animation:bloomIn 2s ease 1s both, breathe 7s ease-in-out 2.4s infinite alternate;
+}
+.spectrum{
+  position:absolute;
+  /* 스트립 전체 높이 = 프리즘 높이(0.9h).
+     회전 후 맨 위(빨강) 삼각형의 윗변은 프리즘 꼭짓점(y = py − 0.45h)과,
+     맨 아래(보라) 삼각형의 밑변은 프리즘 밑변(y = py + 0.45h)과 같은 수평선에 놓인다.
+     ▸ 세로 중심 = 프리즘 중심(py), 스트립 svg 폭 = 105.31u·s = 0.9h ⇒ 1.2392h
+     ▸ 우측 변과의 수직 간격 0.071h를 유지하기 위해 변 방향으로 슬라이드 ⇒ 가로 중심 = px + 0.4532h */
+  left:calc(var(--px) + var(--prismh)*0.4532);
+  top:var(--py);
+  transform:translate(-50%,-50%) rotate(calc(var(--edge) + 90deg));
+  transform-origin:center center;
+}
+.spectrum svg{width:calc(var(--prismh)*1.2392);height:auto;overflow:visible;display:block}
+.ptri{
+  fill:currentColor;fill-opacity:.9;
+  stroke:currentColor;stroke-width:1;stroke-linejoin:round;
+  cursor:pointer;outline:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 12px currentColor) brightness(.9);
+  transform-box:fill-box;transform-origin:center;
+  transition:filter .3s ease,transform .3s ease,opacity .4s ease;
+  animation:raytri .8s cubic-bezier(.16,1,.3,1) both;
+}
+.ptri:nth-of-type(1){animation-delay:1.05s}
+.ptri:nth-of-type(2){animation-delay:1.17s}
+.ptri:nth-of-type(3){animation-delay:1.29s}
+.ptri:nth-of-type(4){animation-delay:1.41s}
+.ptri:nth-of-type(5){animation-delay:1.53s}
+.ptri:nth-of-type(6){animation-delay:1.65s}
+.ptri:hover,.ptri:focus-visible{
+  filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 0 18px currentColor) brightness(1.2);
+  transform:translateY(-1px);
+}
+.spectrum.picked .ptri:not(.sel){opacity:.35}
+.ptri.sel{
+  filter:drop-shadow(0 0 8px currentColor) drop-shadow(0 0 24px currentColor) brightness(1.5);
+  transform:scale(1.18);
+}
+
+/* ============ 브랜드 / 사용자 ============ */
+.brand{
+  position:fixed;left:34px;top:28px;z-index:45;
+  display:flex;flex-direction:column;gap:9px;
+  animation:soft 1.2s ease .5s both;
+  user-select:none;
+}
+.brand .bm{
+  font-family:var(--serif);font-weight:var(--fw-serif,200);
+  font-size:21px;letter-spacing:.42em;color:var(--bone);
+}
+.brand .bs{
+  font-size:12.5px;letter-spacing:.34em;text-indent:.02em;
+  text-transform:uppercase;color:var(--ash);
+}
+.userbox{
+  position:fixed;right:30px;top:30px;z-index:45;
+  display:flex;align-items:center;gap:16px;
+  animation:soft 1.2s ease .7s both;
+}
+.userbox .who-top{
+  font-size:13px;letter-spacing:.3em;text-indent:.3em;
+  text-transform:uppercase;color:rgba(var(--soft-rgb),.85);
+}
+.back{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.3em;text-indent:.3em;
+  text-transform:uppercase;color:var(--ash);
+  background:none;border:0;cursor:pointer;padding:6px 8px;
+  transition:color .3s ease;
+}
+.back:hover,.back:focus-visible{color:var(--bone);outline:none}
+
+/* ============ 도시에 (채널 정보) ============ */
+.dossier-area{
+  position:absolute;
+  right:6vw;
+  top:var(--py);
+  transform:translateY(-50%);
+  width:min(460px,36vw);
+}
+.dossier{
+  position:absolute;left:0;top:0;width:100%;
+  display:flex;flex-direction:column;gap:15px;align-items:flex-start;
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity .45s ease,transform .45s ease;
+}
+.dossier.show{opacity:1;transform:none;pointer-events:auto}
+.d-eyebrow{
+  font-size:13px;letter-spacing:.4em;text-indent:.02em;
+  text-transform:uppercase;color:var(--ash);
+}
+.d-title{
+  font-family:var(--serif);font-weight:var(--fw-serif,200);
+  font-size:clamp(1.9rem,3.6vw,2.7rem);letter-spacing:.3em;
+  line-height:1.1;color:var(--hot);
+  transition:color .3s ease,text-shadow .3s ease;
+}
+.d-rule{width:120px;height:1px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.7),transparent)}
+.d-desc{
+  font-family:var(--sans);font-weight:var(--fw,300);
+  font-size:16px;letter-spacing:.04em;line-height:2;
+  color:rgba(var(--bone-rgb),.8);max-width:470px;
+}
+.cta{
+  font-family:var(--mono);font-weight:400;
+  font-size:13px;letter-spacing:.36em;text-indent:.36em;
+  padding:12px 30px;margin-top:4px;
+  color:rgba(var(--hot-rgb),.92);
+  background:rgba(var(--accent-rgb),.05);
+  border:1px solid rgba(var(--accent-rgb),.5);
+  cursor:pointer;
+  transition:color .3s ease,border-color .3s ease,background .3s ease,box-shadow .35s ease,opacity .3s ease;
+}
+.cta:hover,.cta:focus-visible{
+  color:var(--hot);
+  background:rgba(var(--accent-rgb),.09);
+  box-shadow:0 0 24px rgba(var(--accent-rgb),.2);
+  outline:none;
+}
+.cta.dim{opacity:.35;pointer-events:none}
+
+/* ============ 프로필 (Channel 06 — 보라) ============ */
+.profcard{
+  position:absolute;left:0;top:0;width:100%;
+  display:flex;flex-direction:column;gap:15px;align-items:flex-start;
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity .45s ease,transform .45s ease;
+}
+.profcard.show{opacity:1;transform:none;pointer-events:auto}
+.pc-id{display:flex;gap:16px;align-items:center}
+.pc-orb{
+  position:relative;width:clamp(54px,5vw,62px);height:clamp(54px,5vw,62px);border-radius:50%;flex:none;
+  background:var(--uc,#8b72c9);
+  box-shadow:0 0 20px var(--uc,#8b72c9),inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.pc-orb::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),transparent 48%);
+}
+/* 프로필 글자 — 화면 크기에 따라 자연스럽게 커지고 작아짐 */
+.pc-cname{font-size:clamp(15px,1.5vw,18px);letter-spacing:.28em;text-transform:uppercase;color:rgba(var(--soft-rgb),.9)}
+.pc-name{font-family:var(--serif);font-weight:var(--fw-serif,200);font-size:clamp(1.5rem,3.4vw,2.05rem);letter-spacing:.18em;color:var(--hot);margin-top:7px;overflow-wrap:anywhere}
+.pc-uid{font-size:clamp(15px,1.5vw,18px);letter-spacing:.18em;color:var(--ash);margin-top:6px}
+.gb{display:inline-flex;align-items:center;gap:9px;font-size:clamp(14px,1.4vw,16px);letter-spacing:.24em;text-transform:uppercase;color:rgba(var(--bone-rgb),.82);white-space:nowrap}
+.gb i{width:11px;height:11px;flex:none;clip-path:polygon(50% 0,100% 100%,0 100%);font-style:normal}
+.gb.g1 i{background:var(--g-red);box-shadow:0 0 7px rgba(255,89,100,.8)}
+.gb.g2 i{background:var(--g-blue);box-shadow:0 0 7px rgba(79,157,255,.8)}
+.gb.g3 i{background:var(--g-white);box-shadow:0 0 7px rgba(240,237,247,.75)}
+.gb.g4 i{background:var(--g-black);box-shadow:0 0 0 1px rgba(var(--bone-rgb),.6),0 0 9px rgba(0,0,0,.9)}
+.pc-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pc-note{font-family:var(--sans);font-weight:var(--fw,300);font-size:clamp(16px,1.7vw,20px);letter-spacing:.05em;color:var(--ash);line-height:1.85}
+.pc-note.hasnew{color:rgba(var(--hot-rgb),.95);text-shadow:0 0 12px rgba(var(--accent-rgb),.4)}
+.pc-btns{display:flex;gap:16px;align-items:center;margin-top:4px;flex-wrap:wrap}
+#notiDot{fill:var(--hot);filter:drop-shadow(0 0 3px var(--hot));display:none}
+
+/* ============ ATMOSPHERE ============ */
+#motes{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}  /* 크기 명시 필수 — 없으면 캔버스가 비트맵(해상도) 크기로 커져 확대·잘림 발생 */
+.vignette{
+  position:fixed;inset:0;z-index:34;pointer-events:none;
+  background:
+    radial-gradient(ellipse 120% 90% at 42% 44%,transparent 38%,rgba(var(--vig-rgb),.62) 100%),
+    linear-gradient(to bottom,rgba(var(--vig-rgb),.5),transparent 12%,transparent 88%,rgba(var(--vig-rgb),.55));
+}
+.grain{
+  position:fixed;inset:-60%;z-index:40;pointer-events:none;
+  width:220%;height:220%;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .95s steps(8) infinite;
+}
+.veil{position:fixed;inset:0;z-index:90;background:var(--void);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.veil.on{opacity:1;pointer-events:auto}
+
+/* ============ KEYFRAMES ============ */
+@keyframes ignite{from{transform:translateX(-50%) scaleY(0)}}
+@keyframes bloomIn{from{opacity:0}}
+@keyframes breathe{from{opacity:.72}to{opacity:1.06}}
+@keyframes edgebr{from{opacity:.5}to{opacity:.95}}
+@keyframes soft{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes raytri{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes dot{0%,100%{opacity:0}45%{opacity:1}}
+@keyframes flicker{0%{opacity:1}25%{opacity:.2}50%{opacity:.95}75%{opacity:.35}100%{opacity:1}}
+@keyframes grain{
+  0%{transform:translate(0,0)}12.5%{transform:translate(-3%,-6%)}25%{transform:translate(-8%,2%)}
+  37.5%{transform:translate(3%,-8%)}50%{transform:translate(-5%,7%)}62.5%{transform:translate(7%,3%)}
+  75%{transform:translate(-7%,-4%)}87.5%{transform:translate(4%,6%)}100%{transform:translate(0,0)}
+}
+
+/* ============ RESPONSIVE — 모바일(세로형) 전용 완성 레이아웃 ============ */
+/* PC(가로형)의 좌 프리즘 · 우 도시에 구도는 그대로 두고,
+   세로형 화면·좁은 화면·낮은 창에서는 [프리즘 → 분광 삼각형 메뉴 →
+   선택된 메뉴 정보]가 위에서 아래로 흐르는 세로 구도로 전환한다.
+   ▸ 크기·위치·여백은 svh(주소창 상태와 무관한 최소 뷰포트 높이)·vw 기반
+     clamp()로 화면 크기·비율을 따라 연속 조정 (고정 px 최소화)
+   ▸ 콘텐츠가 문서 높이를 만들므로 넘치면 세로로만 자연 스크롤 (가로 스크롤 없음) */
+@media (max-width:840px),(orientation:portrait),(max-height:560px){
+  :root{
+    --px:50vw;                                   /* 프리즘·빔 중심 = 화면 정중앙 (모트 JS가 vw로 읽음) */
+    --prismh:clamp(72px,min(26vw,15svh),150px);  /* 폭·높이 어느 쪽이 좁아도 비율 유지 */
+    --ptop:clamp(92px,17svh,220px);              /* 프리즘 상단 위치 — 상단 브랜드와 절대 겹치지 않음 */
+    --py:calc(var(--ptop) + var(--prismh)/2);    /* 빔 길이 계산용 프리즘 중심 y */
+  }
+  body{overflow-x:clip}
+  .scene{
+    display:flex;flex-direction:column;align-items:center;
+    min-height:100svh;
+    padding-top:0;
+    padding-left:max(clamp(16px,5vw,28px),env(safe-area-inset-left));
+    padding-right:max(clamp(16px,5vw,28px),env(safe-area-inset-right));
+    padding-bottom:calc(clamp(64px,11svh,110px) + env(safe-area-inset-bottom,0px));
+  }
+  .rays{display:none}
+  .prism{
+    position:relative;left:auto;top:auto;transform:none;
+    margin-top:var(--ptop);
+    flex:none;
+  }
+  /* 분광 삼각형 메뉴 — 프리즘 바로 아래, 가로 스트립으로 */
+  .spectrum{
+    position:relative;left:auto;top:auto;transform:none;
+    margin-top:clamp(26px,5.5svh,52px);
+  }
+  .spectrum svg{width:min(82vw,380px);height:auto}
+  /* 선택된 메뉴 정보 — 프리즘·메뉴 삼각형 아래에 중앙 정렬로 표시 */
+  .dossier-area{
+    position:relative;right:auto;left:auto;top:auto;transform:none;
+    margin-top:clamp(24px,5svh,46px);
+    margin-left:auto;margin-right:auto;   /* 영역 자체도 항상 화면 중앙 */
+    width:min(520px,100%);
+    text-align:center;
+    display:grid;
+  }
+  .dossier,.profcard{
+    grid-area:1/1;justify-self:center;align-self:start;
+    position:relative;left:auto;top:auto;width:100%;
+    align-items:center;gap:clamp(11px,2.2svh,15px);
+  }
+  /* 숨겨진 카드는 높이를 차지하지 않는다 — 선택 전 불필요한 스크롤 여백 방지 */
+  .dossier:not(.show),.profcard:not(.show){height:0;overflow:hidden}
+  .d-eyebrow{font-size:clamp(11px,3vw,13px);letter-spacing:.32em}
+  .d-title{font-size:clamp(1.55rem,7vw,2.35rem);letter-spacing:.22em}
+  .d-rule{background:linear-gradient(90deg,transparent,rgba(var(--accent-rgb),.7),transparent)}
+  .d-desc{
+    max-width:100%;
+    font-size:clamp(14.5px,3.9vw,16px);line-height:1.95;
+    word-break:keep-all;overflow-wrap:anywhere;   /* 한국어 어절 단위 줄바꿈 */
+  }
+  .cta{font-size:clamp(11.5px,3.3vw,13px);letter-spacing:.32em;text-indent:.32em;padding:clamp(11px,2svh,13px) clamp(24px,7vw,32px)}
+  /* 프로필 카드 — 카드 블록은 화면 중앙(좌우 여백 동일), 내부는 PC와 같은 좌측 정렬 */
+  .profcard{
+    align-items:flex-start;text-align:left;
+    width:-webkit-fit-content;width:fit-content;max-width:100%;
+    justify-self:center;margin-left:auto;margin-right:auto;
+  }
+  .pc-id{gap:clamp(12px,3.5vw,16px)}
+  .pc-orb{width:clamp(52px,15vw,62px);height:clamp(52px,15vw,62px)}
+  .pc-cname{font-size:clamp(12.5px,3.5vw,15px)}
+  .pc-name{font-size:clamp(1.35rem,6vw,1.8rem);letter-spacing:.14em}
+  .pc-uid{font-size:clamp(13px,3.6vw,15px)}
+  .gb{font-size:clamp(12px,3.4vw,14px);letter-spacing:.2em}
+  .pc-note{font-size:clamp(14.5px,4vw,17px);line-height:1.9;word-break:keep-all;overflow-wrap:anywhere}
+  .pc-row,.pc-btns{justify-content:flex-start}
+  /* 상단 브랜드·사용자 — 화면 폭에 비례해 축소, 이름이 길어도 겹치지 않음 */
+  .brand{
+    left:max(clamp(16px,5vw,26px),env(safe-area-inset-left));
+    top:clamp(15px,2.6svh,24px);gap:7px;
+  }
+  .brand .bm{font-size:clamp(15px,4.3vw,18px)}
+  .brand .bs{font-size:clamp(10px,2.9vw,12px);letter-spacing:.28em}
+  .userbox{
+    right:max(clamp(14px,4.5vw,22px),env(safe-area-inset-right));
+    top:clamp(15px,2.6svh,24px);gap:clamp(6px,2vw,12px);
+  }
+  .userbox .who-top{
+    max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:clamp(10.5px,3vw,12.5px);letter-spacing:.22em;text-indent:.22em;
+  }
+  .userbox .back{font-size:clamp(10.5px,3vw,12.5px);letter-spacing:.22em;text-indent:.22em}
+}
+/* 아주 좁은 화면(폴더블 커버 디스플레이 등) — 자간·폭 미세 조정 */
+@media (max-width:360px){
+  .d-title{letter-spacing:.16em}
+  .spectrum svg{width:min(88vw,300px)}
+  .userbox .who-top{max-width:28vw}
+}
+/* 세로가 짧은 화면 — 스크롤 없이 담기도록 수직 리듬을 더 압축 */
+@media (max-height:600px){
+  :root{--ptop:clamp(64px,12svh,120px)}
+  .spectrum{margin-top:clamp(18px,4svh,32px)}
+  .dossier-area{margin-top:clamp(16px,3.5svh,32px)}
+  .scene{padding-bottom:calc(clamp(40px,8svh,64px) + env(safe-area-inset-bottom,0px))}
+}
+/* ============ 모바일 — 페이지 스크롤·바운스 완전 차단 ============ */
+@media (pointer:coarse){
+  html,body{overscroll-behavior:none}
+  body{overflow:hidden;height:100dvh;touch-action:pinch-zoom}
+}
+/* 예외 — 가로 모바일처럼 세로가 극히 낮을 때만 콘텐츠 도달을 위해 세로 이동 허용 */
+@media (pointer:coarse) and (max-height:560px){
+  body{overflow:hidden auto;height:auto;min-height:100dvh;touch-action:pan-y pinch-zoom}
+}
+@media (pointer:coarse){
+  .back{padding:10px 8px}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .grain{opacity:.04}
+  .dossier,.ptri{opacity:1}
+  .dossier{transform:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="motes" aria-hidden="true"></canvas>
+
+<div class="scene" id="scene">
+  <div class="beam" aria-hidden="true">
+    <div class="beam-glow"></div>
+    <div class="beam-core"></div>
+  </div>
+
+  <div class="prism" aria-hidden="true">
+    <div class="prism-halo"></div>
+    <svg class="prism-glyph" viewBox="0 0 130 120">
+      <defs>
+        <linearGradient id="pgBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#14101f"/>
+          <stop offset=".55" stop-color="#0b0916"/>
+          <stop offset="1" stop-color="#060509"/>
+        </linearGradient>
+        <linearGradient id="pgFlare" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e6dcfa" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#f1eafd" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#e6dcfa" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="pgBlur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.4"/>
+        </filter>
+        <filter id="pgSoft" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="1.1"/>
+        </filter>
+      </defs>
+      <path class="pg-fill" d="M65 6 124 114H6Z" fill="url(#pgBody)"/>
+      <path class="pg-bloom" d="M65 6 124 114H6Z" fill="none" stroke="#ece5fb" stroke-opacity=".9" stroke-width="4" stroke-linejoin="round" filter="url(#pgBlur)"/>
+      <path class="pg-edge" d="M65 6 124 114H6Z" fill="none" stroke="#ece5fb" stroke-width="1.2" stroke-linejoin="round"/>
+      <line class="pg-flare" x1="18" y1="6" x2="112" y2="6" stroke="url(#pgFlare)" stroke-width="1.4" filter="url(#pgSoft)"/>
+    </svg>
+  </div>
+
+  <div class="rays" aria-hidden="true"></div>
+
+  <!-- 분광 스펙트럼: 빨강 → 보라, 로그인 화면과 같은 △▽ 교차 배열 -->
+  <nav class="spectrum" id="spectrum" aria-label="Channels">
+    <!-- 삼각형-역삼각형이 맞물린 스트립. .spectrum 회전으로
+         스트립 축이 프리즘 우측 변과 평행하게 놓입니다. -->
+    <svg viewBox="-5 -7 145 40">
+      <polygon class="ptri" data-i="0" style="color:#ff3b4e" tabindex="0" role="button" aria-label="Red channel"    points="0,26 30,26 15,0"/>
+      <polygon class="ptri" data-i="1" style="color:#ff8a2e" tabindex="0" role="button" aria-label="Orange channel" points="21,0 51,0 36,26"/>
+      <polygon class="ptri" data-i="2" style="color:#ffd52e" tabindex="0" role="button" aria-label="Yellow channel" points="42,26 72,26 57,0"/>
+      <polygon class="ptri" data-i="3" style="color:#3dff8f" tabindex="0" role="button" aria-label="Green channel"  points="63,0 93,0 78,26"/>
+      <polygon class="ptri" data-i="4" style="color:#2e9bff" tabindex="0" role="button" aria-label="Blue channel"   points="84,26 114,26 99,0"/>
+      <polygon class="ptri" data-i="5" style="color:#a06bff" tabindex="0" role="button" aria-label="Profile"        points="105,0 135,0 120,26"/>
+      <circle id="notiDot" cx="139" cy="13" r="2.4"/>
+    </svg>
+  </nav>
+
+  <!-- 채널 정보 -->
+  <div class="dossier-area">
+    <div class="dossier" id="dossier" aria-live="polite">
+      <div class="d-eyebrow" id="dEyebrow"></div>
+      <div class="d-title" id="dTitle"></div>
+      <div class="d-rule" id="dRule"></div>
+      <div class="d-desc" id="dDesc"></div>
+      <button class="cta" id="dOpen" type="button">OPEN</button>
+    </div>
+    <div class="profcard" id="profcard" aria-live="polite">
+      <div class="d-eyebrow">Channel 06 · Operator file</div>
+      <div class="pc-id">
+        <div class="pc-orb" id="pcOrb"></div>
+        <div>
+          <div class="pc-cname" id="pcColor"></div>
+          <div class="pc-name" id="pcName">—</div>
+          <div class="pc-uid" id="pcUid"></div>
+        </div>
+      </div>
+      <div class="pc-row" id="pcGrade"></div>
+      <div class="pc-note" id="pcNote"></div>
+      <div class="pc-btns">
+        <button class="back" id="modeBtn" type="button">Light mode</button>
+        <button class="back" id="pcOut" type="button">Sign out</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="brand" aria-label="PRISM">
+  <div class="bm">PRISM</div>
+</header>
+
+<div class="userbox">
+  <span class="who-top" id="whoTop"></span>
+  <button class="back" id="outBtn" type="button">Sign out</button>
+</div>
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="veil on" id="veil" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var body=document.body;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function el(id){return document.getElementById(id)}
+
+  /* ================================================================
+     CONFIG
+     ----------------------------------------------------------------
+     GAS_URL   : 로그인 페이지와 동일한 Apps Script 웹 앱 URL
+     LOGIN_URL : 세션이 없거나 만료됐을 때 돌아갈 로그인 페이지
+     PAGES     : 6개 채널 (빨강→보라). title/desc/url을 원하는
+                 페이지로 바꾸면 됩니다. url이 비어 있으면 OPEN 버튼이
+                 비활성화됩니다.
+                 ※ 마지막(보라) 채널은 프로필 메뉴로 예약되어 있습니다.
+     ================================================================ */
+  var GAS_URL="";
+  var LOGIN_URL="prism-login.html";
+  var COMMUNE_URL="prism-community.html";
+  var TOKEN_KEY="prism.session";
+  var PAGES=[
+    {title:"RED", tag:"community", desc:"회원 전용 교신 구역. 색각등급에 따라 열리는 채널과 기록, 응답이 이곳에 모입니다.", url:COMMUNE_URL},
+    {title:"ORANGE", desc:"Awaiting assignment — edit PAGES in this file to set this channel's title, description, and destination.", url:""},
+    {title:"YELLOW", desc:"Awaiting assignment — edit PAGES in this file to set this channel's title, description, and destination.", url:""},
+    {title:"GREEN",  desc:"Awaiting assignment — edit PAGES in this file to set this channel's title, description, and destination.", url:""},
+    {title:"BLUE",   desc:"Awaiting assignment — edit PAGES in this file to set this channel's title, description, and destination.", url:""},
+    {title:"PROFILE", desc:"", url:""}   /* 보라 채널은 pick()에서 프로필 카드로 처리 */
+  ];
+  var COLORS=["#ff3b4e","#ff8a2e","#ffd52e","#3dff8f","#2e9bff","#a06bff"];
+  /* 라이트 모드에서 흰 배경 위 가독성을 확보한 잉크 톤 채널 색 */
+  var COLORS_INK=["#c81e31","#c26a08","#a8830a","#12894b","#1273cc","#7444d4"];
+  function chColor(i){
+    return (document.documentElement.getAttribute("data-mode")==="light"?COLORS_INK:COLORS)[i];
+  }
+
+  /* ---------- 페이지 전환 (끊김 없는 이동) ---------- */
+  var veil=el("veil");
+  function goTo(url){
+    if(!url)return;
+    veil.classList.add("on");
+    setTimeout(function(){location.href=url},reduced?60:260);
+  }
+  function reveal(){
+    requestAnimationFrame(function(){requestAnimationFrame(function(){veil.classList.remove("on")})});
+  }
+
+  /* ---------- 세션 ---------- */
+  function loadSession(){
+    try{return JSON.parse(localStorage.getItem(TOKEN_KEY)||"null")}catch(e){return null}
+  }
+  function dropSession(){try{localStorage.removeItem(TOKEN_KEY)}catch(e){}}
+  function api(action,payload){
+    var req=Object.assign({action:action},payload||{});
+    if(!GAS_URL)return Promise.resolve({ok:false,error:"no_server"});
+    return fetch(GAS_URL,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(req)
+    }).then(function(r){return r.json()})
+      .catch(function(){return{ok:false,error:"__net"}});
+  }
+
+  var sess=loadSession();
+  if(!sess||!sess.token){
+    location.replace(LOGIN_URL); /* 베일이 덮인 채 이동 → 끊김 없음 */
+    return;
+  }
+  el("whoTop").textContent=String(sess.name||"Operator").toUpperCase();
+  reveal();
+  api("validateSession",{token:sess.token}).then(function(r){
+    if(r&&r.ok){
+      if(r.name)el("whoTop").textContent=String(r.name).toUpperCase();
+    }else if(!(r&&r.error==="__net")){
+      dropSession();
+      goTo(LOGIN_URL);
+    }
+  });
+
+  el("outBtn").addEventListener("click",function(){
+    api("logout",{token:sess.token});
+    dropSession();
+    goTo(LOGIN_URL);
+  });
+
+  /* ---------- 프로필 (보라 채널) ---------- */
+  var GCLS={"적색":"g1","청색":"g2","백색":"g3","흑색":"g4"};
+  var PROF=null,PROF_FAIL=false,UNREAD=0;
+  function fillProfile(){
+    if(!PROF){
+      el("pcName").textContent=String(sess.name||"Operator");
+      el("pcColor").textContent="";
+      el("pcUid").textContent="";
+      el("pcGrade").innerHTML="";
+      el("pcNote").textContent=PROF_FAIL?"프로필을 불러오지 못했습니다":"프로필을 불러오는 중…";
+      return;
+    }
+    el("pcOrb").style.setProperty("--uc",PROF.color);
+    el("pcColor").textContent=PROF.colorName;
+    el("pcName").textContent=PROF.name;
+    el("pcUid").textContent="@"+PROF.id;
+    el("pcGrade").innerHTML=
+      '<span class="gb '+(GCLS[PROF.grade]||"g1")+'"><i></i>'+PROF.grade+'</span>'+
+      (PROF.admin?'<span class="gb">◮ 관리자</span>':"");
+    var note=el("pcNote");
+    if(UNREAD>0){
+      note.textContent="새 알림 "+UNREAD+"건 — COMMUNE에서 확인";
+      note.classList.add("hasnew");
+    }else{
+      note.textContent="새 알림 없음";
+      note.classList.remove("hasnew");
+    }
+  }
+  function loadProfile(){
+    api("me",{token:sess.token}).then(function(r){
+      if(!(r&&r.ok&&r.me)){
+        if(!PROF){PROF_FAIL=true;if(current===5)fillProfile()}
+        return;   /* 구버전 백엔드면 조용히 무시 */
+      }
+      PROF=r.me;UNREAD=r.unread||0;
+      if(r.theme)applyTheme(r.theme);
+      el("whoTop").textContent=String(PROF.name||"Operator").toUpperCase();
+      var nd=el("notiDot");
+      if(nd)nd.style.display=UNREAD>0?"":"none";
+      if(current===5)fillProfile();
+    });
+  }
+  el("pcOut").addEventListener("click",function(){
+    api("logout",{token:sess.token});
+    dropSession();
+    goTo(LOGIN_URL);
+  });
+  loadProfile();
+
+  /* ---------- 채널 선택 ---------- */
+  var spectrum=el("spectrum"),dossier=el("dossier"),profcard=el("profcard");
+  var ptris=spectrum.querySelectorAll(".ptri");
+  var current=-1,swapping=false;
+
+  /* 모바일(세로 흐름) 레이아웃 감지 — CSS 미디어 조건과 동일 */
+  var mobileMQ=window.matchMedia("(max-width:840px),(orientation:portrait),(max-height:560px)");
+  function onLayoutFlip(){
+    /* 레이아웃 전환(회전·창 크기 변경) 시 열린 도시에를 현재 구도에 맞게 다시 칠한다 */
+    if(current>=0&&current<5&&dossier.classList.contains("show"))paintDossier(current);
+  }
+  if(mobileMQ.addEventListener)mobileMQ.addEventListener("change",onLayoutFlip);
+  else if(mobileMQ.addListener)mobileMQ.addListener(onLayoutFlip);
+
+  function paintDossier(i){
+    var p=PAGES[i],c=chColor(i);
+    el("dEyebrow").textContent="Channel 0"+(i+1)+" · "+(p.tag||"Index "+p.title.toLowerCase());
+    var t=el("dTitle");
+    t.textContent=p.title;
+    t.style.color=c;
+    t.style.textShadow="0 0 26px "+c+(document.documentElement.getAttribute("data-mode")==="light"?"33":"55");
+    /* 구분선 — 모바일 중앙 정렬에서는 양끝이 잦아드는 대칭 그라데이션 */
+    el("dRule").style.background=mobileMQ.matches
+      ?"linear-gradient(90deg,transparent,"+c+"aa,transparent)"
+      :"linear-gradient(90deg,"+c+"aa,transparent)";
+    el("dDesc").textContent=p.desc;
+    var b=el("dOpen");
+    b.style.borderColor=c+"66";
+    if(p.url){b.classList.remove("dim");b.textContent="OPEN"}
+    else{b.classList.add("dim");b.textContent="OPEN — NOT SET"}
+    b.onclick=function(){goTo(p.url)};
+  }
+  function pick(i){
+    if(i===current||swapping)return;
+    current=i;
+    spectrum.classList.add("picked");
+    for(var k=0;k<ptris.length;k++)ptris[k].classList.toggle("sel",k===i);
+    swapping=true;
+    dossier.classList.remove("show");
+    profcard.classList.remove("show");
+    setTimeout(function(){
+      if(i===5){   /* 보라 = 프로필 */
+        fillProfile();
+        profcard.classList.add("show");
+        swapping=false;
+        setTimeout(function(){
+          try{profcard.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"})}catch(e){}
+        },reduced?0:120);
+        return;
+      }
+      paintDossier(i);
+      dossier.classList.add("show");
+      swapping=false;
+      setTimeout(function(){
+        try{dossier.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"})}catch(e){}
+      },reduced?0:120);
+    },reduced?0:220);
+  }
+  for(var pi=0;pi<ptris.length;pi++){
+    (function(t){
+      t.addEventListener("click",function(){pick(parseInt(t.getAttribute("data-i"),10))});
+      t.addEventListener("keydown",function(e){
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(parseInt(t.getAttribute("data-i"),10))}
+      });
+    })(ptris[pi]);
+  }
+
+  /* ---------- 테마 (관리자 지정 — 서버 값 적용) ---------- */
+  var moteRGB="203,188,238";
+  function readSoft(){
+    var v=getComputedStyle(document.documentElement).getPropertyValue("--soft-rgb").trim();
+    if(v)moteRGB=v;
+  }
+  var THEMES=["halide","amethyst","verdant","ember","crimson","glacier"];
+  function applyTheme(t){
+    if(THEMES.indexOf(t)<0)return;
+    if(document.documentElement.getAttribute("data-theme")===t){readSoft();return}
+    document.documentElement.setAttribute("data-theme",t);
+    try{localStorage.setItem("prism.theme",t)}catch(e){}
+    readSoft();
+    body.classList.add("flick");
+    setTimeout(function(){body.classList.remove("flick")},450);
+  }
+  readSoft();
+  try{
+    var savedT=localStorage.getItem("prism.theme");
+    if(savedT&&THEMES.indexOf(savedT)>=0){
+      document.documentElement.setAttribute("data-theme",savedT);
+      readSoft();
+    }
+  }catch(e){}
+
+  /* ---------- 라이트/다크 모드 (개인 설정 — 프로필 채널에서 전환) ---------- */
+  function modeNow(){return document.documentElement.getAttribute("data-mode")==="light"?"light":"dark"}
+  function syncModeBtn(){el("modeBtn").textContent=modeNow()==="light"?"Dark mode":"Light mode"}
+  function applyMode(m){
+    document.documentElement.setAttribute("data-mode",m);
+    document.documentElement.style.colorScheme=m;
+    try{localStorage.setItem("prism.mode",m)}catch(e){}
+    readSoft();
+    syncModeBtn();
+    /* 도시에가 열려 있으면 현재 모드에 맞는 채널 색으로 다시 칠한다 */
+    if(current>=0&&current<5&&dossier.classList.contains("show"))paintDossier(current);
+  }
+  el("modeBtn").addEventListener("click",function(){
+    applyMode(modeNow()==="light"?"dark":"light");
+    body.classList.add("flick");
+    setTimeout(function(){body.classList.remove("flick")},450);
+  });
+  syncModeBtn();
+
+  /* ---------- 빔 속 먼지 입자 ---------- */
+  var cv=el("motes"),cx=cv.getContext("2d");
+  var W=0,H=0,DPR=1,endY=0,cxX=0,P=[],N=64;
+  var px=0,py=0,tx=0,ty=0;
+
+  function fracOf(name,axis){
+    var v=getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    var f=parseFloat(v)/100;
+    return isNaN(f)?(axis==="x"?0.32:0.44):f;
+  }
+  /* 파티클 종착점 = 프리즘 꼭짓점. 프리즘 위치를 매 프레임 실측하므로
+     데스크톱·모바일 레이아웃·스크롤·확대 어느 상황에서도
+     파티클이 프리즘을 관통해 아래로 내려가지 않는다 */
+  var prismG=document.querySelector(".prism-glyph");
+  function beamEndY(){
+    var r=prismG.getBoundingClientRect();
+    return r.top + r.height*0.05 - py*6 - 4;   /* 0.05h = SVG 꼭짓점 상단 여백, py*6 = 캔버스 패럴랙스 보정 */
+  }
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*DPR;cv.height=H*DPR;
+    cx.setTransform(DPR,0,0,DPR,0,0);
+    cxX=W*fracOf("--px","x");
+  }
+  function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5}
+  function spawn(p,init){
+    p.ox=gauss()*40;
+    p.y=init?Math.random()*endY:-6-Math.random()*30;
+    p.vy=.16+Math.random()*.5;
+    p.amp=5+Math.random()*10;
+    p.ph=Math.random()*6.28;
+    p.sp=.004+Math.random()*.008;
+    p.sz=.5+Math.random()*1.1;
+    p.tw=Math.random()*6.28;
+    p.ts=.02+Math.random()*.05;
+  }
+  resize();
+  endY=Math.max(beamEndY(),60);
+  for(var i=0;i<N;i++){var p={};spawn(p,true);P.push(p)}
+
+
+  window.addEventListener("resize",resize);
+  window.addEventListener("orientationchange",resize);
+  if(window.visualViewport)window.visualViewport.addEventListener("resize",resize);
+  /* Chrome 등에서 Ctrl+/- 로 화면을 확대·축소하면 devicePixelRatio가 바뀌는데,
+     이를 감시해 즉시 재계산 → 줌 배율이 바뀌어도 파티클이 프리즘과 어긋나지 않는다 */
+  function watchZoom(){
+    if(!window.matchMedia)return;
+    var mq=matchMedia("(resolution:"+window.devicePixelRatio+"dppx)");
+    function onChange(){resize();mq.removeEventListener?mq.removeEventListener("change",onChange):mq.removeListener(onChange);watchZoom()}
+    mq.addEventListener?mq.addEventListener("change",onChange):mq.addListener(onChange);
+  }
+  watchZoom();
+
+  if(!reduced){
+    window.addEventListener("pointermove",function(e){
+      tx=(e.clientX/W-0.5)*2;ty=(e.clientY/H-0.5)*2;
+    });
+  }
+  var scene=el("scene");
+
+  function frame(){
+    px+=(tx-px)*.04;py+=(ty-py)*.04;
+    scene.style.transform="translate("+(px*5).toFixed(2)+"px,"+(py*4).toFixed(2)+"px)";
+    cx.clearRect(0,0,W,H);
+    cx.save();
+    cx.translate(cxX+px*9,py*6);
+    var limit=beamEndY();
+    for(var i=0;i<P.length;i++){
+      var p=P[i];
+      p.y+=p.vy;p.ph+=p.sp;p.tw+=p.ts;
+      if(p.y>limit+8){spawn(p,false);continue}
+      var x=p.ox+Math.sin(p.ph)*p.amp;
+      var env=1;
+      if(p.y<44)env=p.y/44;
+      var toEnd=limit-p.y;
+      if(toEnd<70)env*=Math.max(toEnd/70,0);
+      var fall=Math.max(0,1-Math.abs(x)/85);
+      var a=env*fall*(.28+.5*Math.abs(Math.sin(p.tw)));
+      if(a<=0.01)continue;
+      cx.fillStyle="rgba("+moteRGB+","+a.toFixed(3)+")";
+      cx.fillRect(x,p.y,p.sz,p.sz);
+    }
+    cx.restore();
+    requestAnimationFrame(frame);
+  }
+  if(!reduced)requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
